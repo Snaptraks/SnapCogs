@@ -16,7 +16,7 @@ class MessageTransformer(app_commands.Transformer):
         try:
             msg = await commands.MessageConverter().convert(ctx, value)
         except commands.BadArgument as e:
-            raise TransformerMessageNotFound(value, cls.type, cls, e) from e
+            raise TransformerMessageNotFound(value, cls.type, cls, e) from e  # ty: ignore[invalid-argument-type]
 
         return msg
 

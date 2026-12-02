@@ -88,14 +88,14 @@ class Information(commands.Cog):
             name="Installs",
             value=(
                 f"{int_fmt(app_info.approximate_guild_count)} Servers\n"
-                f"{int_fmt(app_info.approximate_user_install_count)} Users"
+                f"{int_fmt(app_info.approximate_user_install_count)} Users"  # ty: ignore[invalid-argument-type]
             ),
         )
         embed.add_field(
             name="Timeline",
             value=(
                 f"Created: {relative_dt(self.bot.user.created_at)}\n"
-                f"Joined server: {relative_dt(interaction.guild.me.joined_at or discord.utils.utcnow())}\n"
+                f"Joined server: {relative_dt(interaction.guild.me.joined_at)}\n"  # ty: ignore[invalid-argument-type]
                 f"Boot time: {relative_dt(self.bot.boot_time)}"
             ),
             inline=False,
@@ -137,7 +137,7 @@ class Information(commands.Cog):
         embed.add_field(
             name="Members Info",
             value=(
-                f"{int_fmt(guild.member_count)} Members\n"  # type: ignore[not-none]
+                f"{int_fmt(guild.member_count)} Members\n"  # ty: ignore[invalid-argument-type]
                 f"{int_fmt(len(guild.roles) - 1)} Roles\n"
             ),
         ).add_field(

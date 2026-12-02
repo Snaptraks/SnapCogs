@@ -83,7 +83,7 @@ async def _is_owner(interaction: discord.Interaction) -> bool:
     """Interaction based version of the discord.ext.commands.Bot.is_owner method."""
 
     if isinstance(interaction.client, commands.Bot):
-        return await interaction.client.is_owner(interaction.user)
+        return await interaction.client.is_owner(interaction.user)  # ty: ignore[invalid-argument-type]
 
     app = await interaction.client.application_info()
 

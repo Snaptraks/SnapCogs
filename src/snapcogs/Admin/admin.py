@@ -27,8 +27,8 @@ class Admin(commands.Cog):
     def __init__(self, bot: Bot) -> None:
         self.bot = bot
 
-    async def cog_check(self, ctx: Context) -> bool:  # type: ignore[reportIncompatibleMethodOverride]
-        return await self.bot.is_owner(ctx.author)
+    async def cog_check(self, ctx: Context) -> bool:
+        return await self.bot.is_owner(ctx.author)  # ty: ignore[invalid-argument-type]
 
     @commands.command()
     @commands.guild_only()

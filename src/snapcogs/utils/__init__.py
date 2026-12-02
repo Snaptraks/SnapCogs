@@ -1,11 +1,11 @@
 import asyncio
-import datetime
+import datetime as dt
 from typing import LiteralString
 
 import discord
 
 
-def relative_dt(dt: datetime.datetime) -> str:
+def relative_dt(dt: dt.datetime) -> str:
     """Format the datetime in the relative timestamp form."""
 
     return discord.utils.format_dt(dt, style="R")
@@ -21,7 +21,7 @@ async def run_process(command: LiteralString) -> tuple[str, str]:
     )
     result = await process.communicate()
 
-    return tuple(output.decode("utf-8", "ignore") for output in result)  # type: ignore[correct-length]
+    return tuple(output.decode("utf-8", "ignore") for output in result)  # ty: ignore[invalid-explicit-return]
 
 
 def cleanup_code(content: str) -> str:

@@ -41,7 +41,7 @@ class CommandTree(app_commands.CommandTree):
                 await self._on_cooldown(interaction, error)
             else:
                 LOGGER.error(
-                    f"Ignoring exception in command ({interaction.data['name']})",  # type: ignore[not-none]
+                    f"Ignoring exception in command ({interaction.data['name']})",  # ty: ignore[not-subscriptable, invalid-typed-dict-key]
                     exc_info=error,
                 )
         else:
@@ -56,7 +56,7 @@ class CommandTree(app_commands.CommandTree):
         )
         embed = discord.Embed(
             color=discord.Color.red(),
-            title=f"Command `/{interaction.data['name']}` is on cooldown!",  # type: ignore[not-none]
+            title=f"Command `/{interaction.data['name']}` is on cooldown!",  # ty: ignore[not-subscriptable, invalid-typed-dict-key]
             description=f"Try again {retry_in}.",
         )
         await interaction.response.send_message(embed=embed, ephemeral=True)

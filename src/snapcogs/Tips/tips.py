@@ -251,7 +251,7 @@ class Tips(commands.Cog):
         assert isinstance(interaction.user, discord.Member)
 
         bypass_author_check = (
-            await self.bot.is_owner(interaction.user)
+            await self.bot.is_owner(interaction.user)  # ty: ignore[invalid-argument-type]
             or interaction.user.guild_permissions.manage_messages
         )
 
@@ -396,7 +396,7 @@ class Tips(commands.Cog):
         LOGGER.debug(f"Listing {len(tips)} tips for {interaction.guild.name}")
 
         if tips:
-            # todo: have a paginated version
+            # TODO: have a paginated version
             embed = discord.Embed(
                 title="List of Tips",
                 color=discord.Color.blurple(),
@@ -419,7 +419,7 @@ class Tips(commands.Cog):
 
         if tips:
             max_id_length = max(len(str(tip.id)) for tip in tips)
-            # todo: have a paginated version
+            # TODO: have a paginated version
             embed = discord.Embed(
                 title="List of Tips",
                 color=discord.Color.blurple(),
@@ -774,6 +774,6 @@ class Tips(commands.Cog):
                 )
             )
 
-        deleted = result.rowcount
+        deleted = result.rowcount  # ty: ignore[missing-attribute]
 
         LOGGER.debug(f"Deleted {deleted} tips from {member=}")

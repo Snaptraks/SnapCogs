@@ -56,9 +56,9 @@ class DatetimeTransformer(app_commands.Transformer):
             dt = self.cache[interaction.user.id]
         return dt
 
-    async def autocomplete(  # type: ignore[reportIncompatibleMethodOverride]
+    async def autocomplete(
         self, interaction: discord.Interaction, value: str, /
-    ) -> list[app_commands.Choice[str]]:
+    ) -> list[app_commands.Choice[str]]:  # ty: ignore[incompatible-method-override]
         dt = await self.transform(interaction, value)
         return [
             app_commands.Choice(
@@ -76,9 +76,9 @@ class TimezoneTransformer(app_commands.Transformer):
 
         return tz
 
-    async def autocomplete(  # type: ignore[reportIncompatibleMethodOverride]
+    async def autocomplete(
         self, _: discord.Interaction, value: str, /
-    ) -> list[app_commands.Choice[str]]:
+    ) -> list[app_commands.Choice[str]]:  # ty: ignore[incompatible-method-override]
         possible_abbrevs = [abbrev for abbrev in TZ_DATA if value.upper() in abbrev]
         possible_tz = list(
             itertools.chain(*[TZ_DATA[abbrev] for abbrev in possible_abbrevs])
@@ -108,7 +108,7 @@ class Timestamps(commands.Cog):
         for s in _STYLES:
             if style is not None and style.value != s:
                 continue
-            formatted_dt = discord.utils.format_dt(dt, style=s)  # type: ignore[reportArgumentType]
+            formatted_dt = discord.utils.format_dt(dt, style=s)  # ty: ignore[invalid-argument-type]
             embed.add_field(name=formatted_dt, value=f"`{formatted_dt}`")
 
         return embed

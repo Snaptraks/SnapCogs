@@ -31,12 +31,12 @@ class RolesCreateSelect(Select):
         selected_roles = [
             discord.utils.get(self._roles, name=value) for value in self.values
         ]
-        self.view.selected_roles = sorted(
+        self.view.selected_roles = sorted(  # ty: ignore[invalid-assignment]
             [r for r in selected_roles if r is not None],
             reverse=True,
         )
         await interaction.response.defer()
-        self.view.stop()
+        self.view.stop()  # ty: ignore[missing-union-attribute]
 
 
 class RolesCreateView(View):

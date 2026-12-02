@@ -149,7 +149,7 @@ class Roles(commands.Cog):
         """Generic callback to create a roles selection menu."""
 
         if channel is None:
-            channel = interaction.channel  # type: ignore[reportAssignmentType]
+            channel = interaction.channel  # ty: ignore[invalid-assignment]
 
         assert channel is not None
 

@@ -18,10 +18,10 @@ class TZChoice:
     def __hash__(self) -> int:
         return hash(self.utcoffset_str())
 
-    def __eq__(self, other: Self) -> bool:  # type: ignore[reportIncompatibleMethodOverride]
+    def __eq__(self, other: Self) -> bool:  # ty: ignore[incompatible-method-override]
         return self.utcoffset_str() == other.utcoffset_str()
 
-    def __lt__(self, other: Self) -> bool:  # type: ignore[reportIncompatibleMethodOverride]
+    def __lt__(self, other: Self) -> bool:
         return int(self.utcoffset_str()) < int(other.utcoffset_str())
 
     def __repr__(self) -> str:
