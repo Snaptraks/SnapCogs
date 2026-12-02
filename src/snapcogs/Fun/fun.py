@@ -345,7 +345,9 @@ class Fun(commands.Cog):
         while True:
             wrapped_text = textwrap.wrap(text, width=len(text) // lines + 5)
             left, _, right, _ = draw.multiline_textbbox(
-                (mx, my), "\n".join(wrapped_text), **text_kwargs
+                (mx, my),
+                "\n".join(wrapped_text),
+                **text_kwargs,  # ty: ignore[invalid-argument-type]
             )
             if (right - left) > template.size[0]:
                 lines += 1
@@ -360,7 +362,7 @@ class Fun(commands.Cog):
             "\n".join(wrapped_text),
             fill=(255, 255, 255),
             stroke_fill=(0, 0, 0),
-            **text_kwargs,
+            **text_kwargs,  # ty: ignore[invalid-argument-type]
         )
         template.thumbnail(MAX_IMG_SIZE)
 

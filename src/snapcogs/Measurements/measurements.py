@@ -19,7 +19,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 UREG = pint.UnitRegistry()
-UREG.default_system = None  # type: ignore[reportAttributeAccessIssue]
+UREG.default_system = None  # ty: ignore[invalid-assignment]
 UREG.formatter.default_format = ".3g~P"
 
 # define joke units
